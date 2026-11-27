@@ -45,5 +45,6 @@ package-dir = { "" = "src" }
 where = ["src"]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+# Do not put -q in addopts: CI passes -q itself, and -q -q hides the
+# "N passed" summary line, which is the useful part of a CI log.
 testpaths = ["tests"]
